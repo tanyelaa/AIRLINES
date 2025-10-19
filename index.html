@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AirLines - Book Your Flight</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <i>✈</i> AirLines
+                </div>
+                <nav>
+                    <ul>
+                        <li><a href="#" onclick="showSection('home')">Home</a></li>
+                        <li><a href="#" onclick="showSection('booking')">Book Flight</a></li>
+                        <li><a href="#" onclick="showSection('flight')">Flights</a></li>
+                        <li><a href="#" onclick="showSection('summary')">Summary</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <div class="container main-content">
+        <!-- Progress Bar -->
+        <div class="progress-bar">
+            <div class="progress-step active-step" id="step1">
+                <div class="step-number">1</div>
+                <div class="step-label">Booking Details</div>
+            </div>
+            <div class="progress-step" id="step2">
+                <div class="step-number">2</div>
+                <div class="step-label">Select Flight</div>
+            </div>
+            <div class="progress-step" id="step3">
+                <div class="step-number">3</div>
+                <div class="step-label">Passenger Info</div>
+            </div>
+            <div class="progress-step" id="step4">
+                <div class="step-number">4</div>
+                <div class="step-label">Confirmation</div>
+            </div>
+        </div>
+
+        <!-- Home Section -->
+        <section id="home" class="section active">
+            <div class="hero">
+                <h1>Welcome to AirLines</h1>
+                <p>Discover the world with our premium flight services. Enjoy comfort, safety, and exceptional service on every journey.</p>
+                <button class="btn" onclick="showSection('booking')">Book A Flight</button>
+            </div>
+            
+            <div class="features-section">
+                <h2>Why Fly With Us?</h2>
+                <div class="features-container">
+                    <div class="feature-item">
+                        <h3>✈️ Wide Network</h3>
+                        <p>Fly to over 100 destinations worldwide</p>
+                    </div>
+                    <div class="feature-item">
+                        <h3>⭐ Premium Service</h3>
+                        <p>Experience our award-winning in-flight service</p>
+                    </div>
+                    <div class="feature-item">
+                        <h3>💰 Best Prices</h3>
+                        <p>Competitive prices with no hidden fees</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Booking Details Section -->
+        <section id="booking" class="section">
+            <h2>Book Your Flight</h2>
+            <form id="booking-form">
+                <div class="form-group">
+                    <label for="from">From</label>
+                    <select id="from" required>
+                        <option value="">Select departure city</option>
+                        <option value="New York">New York (JFK)</option>
+                        <option value="Los Angeles">Los Angeles (LAX)</option>
+                        <option value="Chicago">Chicago (ORD)</option>
+                        <option value="Miami">Miami (MIA)</option>
+                        <option value="San Francisco">San Francisco (SFO)</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="to">To</label>
+                    <select id="to" required>
+                        <option value="">Select destination city</option>
+                        <option value="London">London (LHR)</option>
+                        <option value="Paris">Paris (CDG)</option>
+                        <option value="Tokyo">Tokyo (NRT)</option>
+                        <option value="Dubai">Dubai (DXB)</option>
+                        <option value="Sydney">Sydney (SYD)</option>
+                    </select>
+                </div>
+                
+                <div class="flight-type">
+                    <label>
+                        <input type="radio" name="flight-type" value="roundtrip" checked> Round Trip
+                    </label>
+                    <label>
+                        <input type="radio" name="flight-type" value="oneway"> One Way
+                    </label>
+                </div>
+                
+                <div class="date-inputs">
+                    <div class="form-group">
+                        <label for="depart-date">Depart Date</label>
+                        <input type="date" id="depart-date" required>
+                    </div>
+                    <div class="form-group" id="return-date-group">
+                        <label for="return-date">Return Date</label>
+                        <input type="date" id="return-date" required>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="passengers">Number of Passengers</label>
+                    <select id="passengers" required>
+                        <option value="1">1 Passenger</option>
+                        <option value="2">2 Passengers</option>
+                        <option value="3">3 Passengers</option>
+                        <option value="4">4 Passengers</option>
+                        <option value="5">5 Passengers</option>
+                    </select>
+                </div>
+                
+                <div class="navigation-buttons">
+                    <button type="button" class="btn" onclick="showSection('home')">Back</button>
+                    <button type="button" class="btn btn-primary" onclick="searchFlights()">Search Flights</button>
+                </div>
+            </form>
+        </section>
+
+        <!-- Flight Selection Section -->
+        <section id="flight" class="section">
+            <h2>Available Flights</h2>
+            <div id="flight-results">
+                <!-- Flight results will be displayed here -->
+            </div>
+            
+            <div class="navigation-buttons">
+                <button type="button" class="btn" onclick="showSection('booking')">Back</button>
+                <button type="button" class="btn btn-primary" onclick="showSection('passenger')" id="continue-to-passenger" disabled>Continue to Passenger Info</button>
+            </div>
+        </section>
+
+        <!-- Passenger Information Section -->
+        <section id="passenger" class="section">
+            <h2>Passenger Information</h2>
+            <div id="passenger-forms">
+                <!-- Passenger forms will be generated here -->
+            </div>
+            
+            <div class="navigation-buttons">
+                <button type="button" class="btn" onclick="showSection('flight')">Back</button>
+                <button type="button" class="btn btn-primary" onclick="validatePassengerData()">Continue to Summary</button>
+            </div>
+        </section>
+
+        <!-- Booking Summary Section -->
+        <section id="summary" class="section">
+            <h2>Booking Summary</h2>
+            <div id="summary-content">
+                <!-- Summary content will be displayed here -->
+            </div>
+            
+            <div class="navigation-buttons">
+                <button type="button" class="btn" onclick="showSection('passenger')">Back</button>
+                <button type="button" class="btn btn-primary" onclick="confirmBooking()">Book Now</button>
+            </div>
+        </section>
+
+        <!-- Success Message Section -->
+        <section id="success" class="section hidden">
+            <div class="success-message">
+                <div class="success-icon">✓</div>
+                <h2>Booking Confirmed!</h2>
+                <p>Your flight has been successfully booked. A confirmation email has been sent to your email address.</p>
+                <p>Your booking reference is: <strong>AL-2023-5J560</strong></p>
+                <button class="btn btn-primary" onclick="showSection('home')">Back to Home</button>
+            </div>
+        </section>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
